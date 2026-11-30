@@ -58,7 +58,7 @@
     Control mappings were built from the official published texts (see the report's
     References section). Validate them against your own audit scope before relying on them.
 #>
-[CmdletBinding()]
+[CmdletBinding(PositionalBinding = $false)]
 param(
     [string[]]$Framework = @('All'),
     [string]$OutputPath,
@@ -67,6 +67,14 @@ param(
     [switch]$ExportCsv,
     [switch]$NoOpen
 )
+
+# Normalize -Framework. powershell.exe -File on older hosts (e.g. Server 2012)
+# can split a comma-joined value into separate tokens; PositionalBinding=$false
+# above stops a stray token binding to the wrong parameter, and this splits any
+# comma-joined element so "UAEIA,CBUAE", 'UAEIA','CBUAE' and UAEIA,CBUAE all work.
+$Framework = @($Framework | ForEach-Object { $_ -split ',' } |
+    ForEach-Object { $_.Trim() } | Where-Object { $_ })
+if (-not $Framework) { $Framework = @('All') }
 
 $ScriptVersion = '3.0'
 $StartTime     = Get-Date
