@@ -1,5 +1,10 @@
 # Invoke-WinHealthCheck
 
+[![CI](https://github.com/cybercom0101/Invoke-WinHealthCheck/actions/workflows/ci.yml/badge.svg)](https://github.com/cybercom0101/Invoke-WinHealthCheck/actions/workflows/ci.yml)
+[![PowerShell](https://img.shields.io/badge/PowerShell-4.0%2B-blue.svg)](https://learn.microsoft.com/powershell/)
+[![Read-only](https://img.shields.io/badge/mode-read--only-brightgreen.svg)](#what-it-does-and-does-not-do-to-your-machine)
+[![License](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
+
 **A read-only Windows health and security check that maps its findings to UAE regulatory frameworks.**
 
 Run one PowerShell script on a Windows PC or server and get a single HTML report: what is wrong, what to fix first, and which controls in the **UAE IA Standard, CBUAE, DFSA, ADHICS and ISO 27001** each finding affects.
